@@ -26,6 +26,13 @@
  (libraries uint63)
  (modules parray))
 
+(library
+ (name pstring)
+ (synopsis "Coq's pstring OCaml library")
+ (public_name coq-primitive.pstring)
+ (libraries uint63)
+ (modules pstring))
+
 (rule
  (targets uint63.ml)
  (deps (:gen-file uint63_%{ocaml-config:int_size}.ml))
