@@ -12,7 +12,7 @@
 (source (github coq-community/coq-primitive))
 (homepage https://coq.inria.fr/)
 (documentation "https://coq.github.io/doc/")
-(version 8.20.dev)
+(version 8.18.dev)
 
 (package
  (name coq-primitive)

@@ -23,18 +23,19 @@ end
 
 module type S = Map.S
 
-module type UExtS =
+module type ExtS =
 sig
-  include CSig.UMapS
-  module Set : CSig.USetS with type elt = key
+  include CSig.MapS
+  module Set : CSig.SetS with type elt = key
   val get : key -> 'a t -> 'a
   val set : key -> 'a -> 'a t -> 'a t
   val modify : key -> (key -> 'a -> 'a) -> 'a t -> 'a t
   val domain : 'a t -> Set.t
   val bind : (key -> 'a) -> Set.t -> 'a t
+  val fold_left : (key -> 'a -> 'b -> 'b) -> 'a t -> 'b -> 'b
+  val fold_right : (key -> 'a -> 'b -> 'b) -> 'a t -> 'b -> 'b
   val height : 'a t -> int
   val filter_range : (key -> int) -> 'a t -> 'a t
-  val filter_map: (key -> 'a -> 'b option) -> 'a t -> 'b t (* in OCaml 4.11 *)
   val of_list : (key * 'a) list -> 'a t
   val symmetric_diff_fold :
     (key -> 'a option -> 'a option -> 'b -> 'b) ->
@@ -47,24 +48,10 @@ sig
   module Monad(M : MonadS) :
   sig
     val fold : (key -> 'a -> 'b -> 'b M.t) -> 'a t -> 'b -> 'b M.t
-    val mapi : (key -> 'a -> 'b M.t) -> 'a t -> 'b t M.t
-  end
-end
-module type ExtS = sig
-  include CSig.MapS
-
-  module Set : CSig.SetS with type elt = key
-
-  include UExtS with type key := key and type 'a t := 'a t and module Set := Set
-
-  module Monad(M:MonadS) : sig
-    include module type of Monad(M)
     val fold_left : (key -> 'a -> 'b -> 'b M.t) -> 'a t -> 'b -> 'b M.t
     val fold_right : (key -> 'a -> 'b -> 'b M.t) -> 'a t -> 'b -> 'b M.t
+    val mapi : (key -> 'a -> 'b M.t) -> 'a t -> 'b t M.t
   end
-
-  val fold_left : (key -> 'a -> 'b -> 'b) -> 'a t -> 'b -> 'b
-  val fold_right : (key -> 'a -> 'b -> 'b) -> 'a t -> 'b -> 'b
 end
 
 module MapExt (M : Map.OrderedType) :
@@ -79,7 +66,6 @@ sig
   val fold_right : (M.t -> 'a -> 'b -> 'b) -> 'a map -> 'b -> 'b
   val height : 'a map -> int
   val filter_range : (M.t -> int) -> 'a map -> 'a map
-  val filter_map: (M.t -> 'a -> 'b option) -> 'a map -> 'b map (* in OCaml 4.11 *)
   val symmetric_diff_fold :
     (M.t -> 'a option -> 'a option -> 'b -> 'b) ->
     'a map -> 'a map -> 'b -> 'b
@@ -210,13 +196,6 @@ struct
           let m = aux m (map_prj r) in
           F.add v d m
     in aux F.empty (map_prj m)
-
-  let filter_map f m = (* Waiting for the optimized version in OCaml >= 4.11 *)
-    F.fold (fun k v accu ->
-        match f k v with
-        | None -> accu
-        | Some v' -> F.add k v' accu)
-      m F.empty
 
   let of_list l =
     let fold accu (x, v) = F.add x v accu in
