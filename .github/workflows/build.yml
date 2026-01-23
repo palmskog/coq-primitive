@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - v8.18
+      - v8.20
   pull_request:
     branches:
       - '**'
