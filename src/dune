@@ -1,35 +1,35 @@
 (library
  (name uint63)
- (synopsis "Coq's uint63 OCaml library")
- (public_name coq-primitive.uint63)
+ (synopsis "Rocq's uint63 OCaml library")
+ (public_name rocq-primitive.uint63)
  (flags :standard -w -27-50)
  (modules_without_implementation cSig)
  (modules cMap cSig int uint63)
  (foreign_stubs
   (language c)
-  (names coq_uint63_native)))
+  (names rocq_uint63_native)))
 
 (library
  (name float64)
- (synopsis "Coq's float64 OCaml library")
- (public_name coq-primitive.float64)
+ (synopsis "Rocq's float64 OCaml library")
+ (public_name rocq-primitive.float64)
  (libraries uint63)
  (modules float64 float64_common)
  (foreign_stubs
   (language c)
-  (names coq_float64)))
+  (names rocq_float64)))
 
 (library
  (name parray)
- (synopsis "Coq's parray OCaml library")
- (public_name coq-primitive.parray)
+ (synopsis "Rocq's parray OCaml library")
+ (public_name rocq-primitive.parray)
  (libraries uint63)
  (modules parray))
 
 (library
  (name pstring)
- (synopsis "Coq's pstring OCaml library")
- (public_name coq-primitive.pstring)
+ (synopsis "Rocq's pstring OCaml library")
+ (public_name rocq-primitive.pstring)
  (libraries uint63)
  (modules pstring))
 

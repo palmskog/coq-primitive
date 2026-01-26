@@ -1,7 +1,7 @@
 (executable
  (name axioms)
  (public_name axioms)
- (libraries coq-primitive.uint63 coq-primitive.float64)
+ (libraries rocq-primitive.uint63 rocq-primitive.float64)
  (modules axioms)
  (flags :standard -w -27))
 

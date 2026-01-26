@@ -1,5 +1,5 @@
 (lang dune 2.9)
-(name coq-primitive)
+(name rocq-primitive)
 
 (formatting
  (enabled_for ocaml))
@@ -8,17 +8,17 @@
 
 (license LGPL-2.1-only)
 (maintainers "Karl Palmskog")
-(authors "The Coq development team, INRIA, CNRS, and contributors")
-(source (github coq-community/coq-primitive))
-(homepage https://coq.inria.fr/)
-(documentation "https://coq.github.io/doc/")
-(version 8.20.dev)
+(authors "The Rocq development team, INRIA, CNRS, and contributors")
+(source (github palmskog/rocq-primitive))
+(homepage https://rocq-prover.org/)
+(documentation "https://rocq-prover.org/docs")
+(version 9.0.dev)
 
 (package
- (name coq-primitive)
+ (name rocq-primitive)
  (depends
   (ocaml (>= 4.09.0))
   (ocamlfind (>= 1.8.1)))
- (synopsis "Coq primitive object OCaml library")
- (description "This library provides OCaml modules for primitive objects in Coq.
-These modules can be used in Coq-based projects that rely on extraction to OCaml."))
+ (synopsis "Rocq primitive object OCaml library")
+ (description "This library provides OCaml modules for primitive objects in the Rocq Prover.
+These modules can be used in Rocq-based projects that rely on extraction to OCaml."))
